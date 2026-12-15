@@ -1,0 +1,90 @@
+﻿@model IEnumerable<QLKTX.Models.requests>
+
+@{
+    var role = Session["role"]?.ToString();
+    int? userId = Session["user_id"] as int?;
+}
+
+<h2>Danh sách yêu cầu</h2>
+
+@if (role == "Student")
+{
+    <p>
+        <a href="/requests/Create" class="btn btn-primary">Tạo yêu cầu</a>
+    </p>
+}
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Sinh viên</th>
+            <th>Tiêu đề</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.id</td>
+
+                <!-- Hiển thị tên thay vì ID -->
+                <td>
+                    @(item.students != null ? item.students.full_name : "N/A")
+                </td>
+
+                <td>@item.title</td>
+
+                <!-- TRẠNG THÁI -->
+                <td>
+                    @if (item.status == "Pending")
+                    {
+                        <span class="badge bg-warning">Chờ xử lý</span>
+                    }
+                    else if (item.status == "Processing")
+                    {
+                        <span class="badge bg-info">Đang xử lý</span>
+                    }
+                    else if (item.status == "Resolved")
+                    {
+                        <span class="badge bg-success">Đã xử lý</span>
+                    }
+                </td>
+
+                <!-- THAO TÁC -->
+                <td>
+                    <a href="/requests/Details/@item.id">Chi tiết</a>
+
+                    @* Student chỉ sửa/xóa của mình *@
+                    @if (role == "Student")
+                    {
+                        if (item.students != null && item.students.user_id == userId)
+                        {
+                            <text>
+                                | <a href="/requests/Edit/@item.id">Sửa</a>
+                                | <a href="/requests/Delete/@item.id"
+                                     onclick="return confirm('Bạn có chắc muốn xóa?');">
+                                    Xóa
+                                </a>
+                            </text>
+                        }
+                    }
+                    else
+                    {
+                        @* Admin/Staff *@
+                        <text>
+                            | <a href="/requests/Edit/@item.id">Sửa</a>
+                            | <a href="/requests/Delete/@item.id"
+                                 onclick="return confirm('Bạn có chắc muốn xóa?');">
+                                Xóa
+                            </a>
+                        </text>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

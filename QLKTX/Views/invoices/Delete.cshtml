@@ -1,0 +1,120 @@
+﻿@model QLKTX.Models.invoices
+
+<h2 class="mb-4 text-danger">Xóa hóa đơn</h2>
+
+<div class="alert alert-warning">
+    ⚠️ Bạn có chắc chắn muốn xóa hóa đơn này không?
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Mã hóa đơn</th>
+                <td>@Model.id</td>
+            </tr>
+
+            <tr>
+                <th>Phòng</th>
+                <td>@(Model.rooms != null ? Model.rooms.room_number : "N/A")</td>
+            </tr>
+
+            <tr>
+                <th>Tiêu đề</th>
+                <td>@(Model.title ?? "Không có")</td>
+            </tr>
+
+            <tr>
+                <th>Tiền phòng</th>
+                <td>@String.Format("{0:N0}", Model.amount_room) đ</td>
+            </tr>
+
+            <!-- 🔥 THÊM -->
+            <tr>
+                <th>Tiền điện</th>
+                <td class="text-primary">
+                    @String.Format("{0:N0}", Model.electric_cost) đ
+                </td>
+            </tr>
+
+            <tr>
+                <th>Tiền nước</th>
+                <td class="text-info">
+                    @String.Format("{0:N0}", Model.water_cost) đ
+                </td>
+            </tr>
+
+            <tr>
+                <th>Tiền dịch vụ</th>
+                <td>@String.Format("{0:N0}", Model.amount_service) đ</td>
+            </tr>
+
+            <tr class="table-danger">
+                <th><strong>Tổng tiền</strong></th>
+                <td>
+                    <strong>
+                        @String.Format("{0:N0}", Model.total_amount) đ
+                    </strong>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Trạng thái</th>
+                <td>
+                    @{
+                        var status = Model.status ?? "Unpaid";
+
+                        if (status == "Unpaid"
+                            && Model.due_date.HasValue
+                            && Model.due_date < DateTime.Now)
+                        {
+                            status = "Overdue";
+                        }
+                    }
+
+                    @if (status == "Paid")
+                    {
+                        <span class="badge bg-success">Đã thanh toán</span>
+                    }
+                    else if (status == "Unpaid")
+                    {
+                        <span class="badge bg-warning text-dark">Chưa thanh toán</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Quá hạn</span>
+                    }
+                </td>
+            </tr>
+
+            <tr>
+                <th>Hạn thanh toán</th>
+                <td>
+                    @(Model.due_date?.ToString("dd/MM/yyyy") ?? "--")
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="card-footer text-end">
+
+        @using (Html.BeginForm("Delete", "invoices", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.id)
+
+            <button type="submit" class="btn btn-danger">
+                Xóa
+            </button>
+        }
+
+        <a href="/invoices" class="btn btn-secondary">
+            Hủy
+        </a>
+
+    </div>
+</div>

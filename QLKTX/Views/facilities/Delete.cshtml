@@ -1,0 +1,34 @@
+﻿@model QLKTX.Models.facilities
+
+<h2>Xóa vật dụng</h2>
+
+<h4>Bạn có chắc chắn muốn xóa vật dụng này không?</h4>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Tên vật dụng</th>
+        <td>@Model.item_name</td>
+    </tr>
+
+    <tr>
+        <th>Mã phòng</th>
+        <td>@Model.room_id</td>
+    </tr>
+
+</table>
+
+@using (Html.BeginForm())
+{
+
+    @Html.HiddenFor(m => m.id)
+
+    <button type="submit" class="btn btn-danger">
+        Xóa
+    </button>
+
+    <a href="/facilities" class="btn btn-secondary">
+        Hủy
+    </a>
+
+}

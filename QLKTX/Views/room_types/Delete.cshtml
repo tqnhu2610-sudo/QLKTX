@@ -1,0 +1,15 @@
+﻿@model QLKTX.Models.room_types
+
+<h2>Xóa loại phòng</h2>
+
+<h4>Bạn có chắc chắn muốn xóa loại phòng này không?</h4>
+
+@using (Html.BeginForm("Delete", "Rooms_types", FormMethod.Post))
+{
+
+    @Html.HiddenFor(m => m.id)
+    @Html.AntiForgeryToken()
+    <button class="btn btn-danger">Xóa</button>
+    <a href="/room_types" class="btn btn-secondary">Hủy</a>
+
+}

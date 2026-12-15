@@ -1,0 +1,65 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2>Hệ thống quản lý ký túc xá</h2>
+
+<div class="container">
+
+    <div class="row">
+
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h4>Tổng sinh viên</h4>
+                    <p>@ViewBag.TotalStudents</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h4>Tổng phòng</h4>
+                    <p>@ViewBag.TotalRooms</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h4>Phòng trống</h4>
+                    <p>@ViewBag.AvailableRooms</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h4>Phòng đầy</h4>
+                    <p>@ViewBag.FullRooms</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<h3>Thông báo mới</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Tiêu đề</th>
+        <th>Ngày</th>
+    </tr>
+
+    @foreach (var n in ViewBag.Notifications)
+    {
+        <tr>
+            <td>@n.title</td>
+            <td>@n.created_at</td>
+        </tr>
+    }
+</table>

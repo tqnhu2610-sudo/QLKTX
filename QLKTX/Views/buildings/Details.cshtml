@@ -1,0 +1,26 @@
+﻿@model QLKTX.Models.buildings
+
+<h2>Chi tiết tòa nhà</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã tòa nhà</th>
+        <td>@Model.id</td>
+    </tr>
+
+    <tr>
+        <th>Tên tòa nhà</th>
+        <td>@Model.name</td>
+    </tr>
+
+    <tr>
+        <th>Địa chỉ</th>
+        <td>@Model.address</td>
+    </tr>
+
+</table>
+
+<a href="/buildings" class="btn btn-primary">
+    Quay lại
+</a>

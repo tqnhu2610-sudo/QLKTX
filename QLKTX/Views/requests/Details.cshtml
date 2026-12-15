@@ -1,0 +1,56 @@
+﻿@model QLKTX.Models.requests
+
+<h2>Chi tiết yêu cầu</h2>
+
+@{
+    var role = Session["role"]?.ToString();
+}
+
+@if (role == "admin" || role == "staff")
+{
+    <p><b>Sinh viên:</b> @Model.students.full_name</p>
+    <p><b>MSSV:</b> @Model.students.student_code</p>
+
+    <p>
+        <b>Phòng:</b>
+        @(Model.students.contracts.FirstOrDefault()?.rooms?.room_number ?? "Không có")
+    </p>
+}
+
+<table class="table">
+
+    <tr>
+        <th>Tiêu đề</th>
+        <td>@Model.title</td>
+    </tr>
+
+    <tr>
+        <th>Nội dung</th>
+        <td>@Model.description</td>
+    </tr>
+
+    <tr>
+        <th>Trạng thái</th>
+        <td>
+            @if (Model.status == "Pending")
+            {
+                <span class="badge bg-warning text-dark">Chờ xử lý</span>
+            }
+            else if (Model.status == "Approved")
+            {
+                <span class="badge bg-success">Đã xử lý</span>
+            }
+            else if (Model.status == "Rejected")
+            {
+                <span class="badge bg-danger">Từ chối</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">@Model.status</span>
+            }
+        </td>
+    </tr>
+
+</table>
+
+<a href="/requests" class="btn btn-primary">Quay lại</a>

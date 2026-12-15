@@ -1,0 +1,55 @@
+﻿@model IEnumerable<QLKTX.Models.rooms>
+
+<h2>Danh sách phòng</h2>
+
+<p>
+    <a href="/rooms/Create" class="btn btn-primary">Thêm phòng</a>
+</p>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã phòng</th>
+        <th>Số phòng</th>
+        <th>Loại phòng</th>
+        <th>Số người</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        var current = ViewBag.roomCounts[item.id];
+        var max = item.room_types.max_capacity;
+
+        <tr>
+            <td>@item.id</td>
+
+            <td>@item.room_number</td>
+
+            <td>@max người</td>
+
+            <td>@current / @max</td>
+
+            <td>
+                @if (current < max)
+                {
+                    <span class="text-success">
+                        Còn trống (@(max - current))
+                    </span>
+                }
+                else
+                {
+                    <span class="text-danger">Đã đầy</span>
+                }
+            </td>
+
+            <td>
+                <a href="/rooms/Edit/@item.id">Sửa</a> |
+                <a href="/rooms/Details/@item.id">Chi tiết</a> |
+                <a href="/rooms/Delete/@item.id">Xóa</a>
+            </td>
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,160 @@
+﻿@model QLKTX.Models.invoices
+
+<h2>Sửa hóa đơn</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.id)
+
+    <!-- PHÒNG -->
+    <div class="form-group">
+        <label>Phòng</label>
+        @Html.DropDownListFor(m => m.room_id, ViewBag.RoomList as SelectList,
+            "-- Chọn phòng --",
+            new { @class = "form-control", id = "room_id" })
+    </div>
+
+    <hr />
+
+    <h4>Chỉ số điện nước</h4>
+
+    <div class="form-group">
+        <label>Điện cũ</label>
+        <input type="number" id="electric_old" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Điện mới</label>
+        <input type="number" id="electric_new" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Nước cũ</label>
+        <input type="number" id="water_old" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Nước mới</label>
+        <input type="number" id="water_new" class="form-control" />
+    </div>
+
+    <hr />
+
+    <h4>Chi phí</h4>
+
+    <!-- Tiền phòng -->
+    <div class="form-group">
+        <label>Tiền phòng</label>
+        @Html.TextBoxFor(m => m.amount_room,
+            new { @class = "form-control", id = "amount_room", @readonly = "readonly" })
+    </div>
+
+    <!-- Dịch vụ -->
+    <div class="form-group">
+        <label>Tiền dịch vụ</label>
+        @Html.TextBoxFor(m => m.amount_service,
+            new { @class = "form-control", id = "amount_service", @Value = "30000" })
+    </div>
+
+    <!-- Điện -->
+    <div class="form-group">
+        <label>Tiền điện</label>
+        @Html.TextBoxFor(m => m.electric_cost,
+            new { @class = "form-control", id = "electric_cost", @readonly = "readonly" })
+    </div>
+
+    <!-- Nước -->
+    <div class="form-group">
+        <label>Tiền nước</label>
+        @Html.TextBoxFor(m => m.water_cost,
+            new { @class = "form-control", id = "water_cost", @readonly = "readonly" })
+    </div>
+
+    <!-- Tổng -->
+    <div class="form-group">
+        <label>Tổng tiền</label>
+        @Html.TextBoxFor(m => m.total_amount,
+            new { @class = "form-control", id = "total_amount", @readonly = "readonly" })
+    </div>
+
+    <!-- Trạng thái -->
+    <div class="form-group">
+        <label>Trạng thái</label>
+        @Html.DropDownListFor(m => m.status,
+            new SelectList(new[] {
+                new { Value = "Unpaid", Text = "Chưa thanh toán" },
+                new { Value = "Paid", Text = "Đã thanh toán" },
+                new { Value = "Overdue", Text = "Quá hạn" }
+            }, "Value", "Text", Model.status),
+            new { @class = "form-control" })
+    </div>
+
+    <!-- Hạn -->
+    <div class="form-group">
+        <label>Hạn thanh toán</label>
+        @Html.TextBoxFor(m => m.due_date, "{0:yyyy-MM-dd}",
+            new { @class = "form-control", type = "date" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-warning">Cập nhật</button>
+    <a href="/invoices" class="btn btn-secondary">Quay lại</a>
+}
+
+<script>
+    const electricPrice = 3500;
+    const waterPrice = 15000;
+
+    function tinhTien() {
+
+        let e_old = parseFloat(document.getElementById("electric_old").value) || 0;
+        let e_new = parseFloat(document.getElementById("electric_new").value) || 0;
+
+        let w_old = parseFloat(document.getElementById("water_old").value) || 0;
+        let w_new = parseFloat(document.getElementById("water_new").value) || 0;
+
+        let room = parseFloat(document.getElementById("amount_room").value) || 0;
+        let service = parseFloat(document.getElementById("amount_service").value) || 30000;
+
+        let tienDien = (e_new - e_old) * electricPrice;
+        let tienNuoc = (w_new - w_old) * waterPrice;
+
+        if (tienDien < 0) tienDien = 0;
+        if (tienNuoc < 0) tienNuoc = 0;
+
+        document.getElementById("electric_cost").value = tienDien;
+        document.getElementById("water_cost").value = tienNuoc;
+
+        let tong = room + service + tienDien + tienNuoc;
+        document.getElementById("total_amount").value = tong;
+    }
+
+    // Load giá phòng
+    document.getElementById("room_id").addEventListener("change", function () {
+        let roomId = this.value;
+        if (roomId) {
+            fetch("/invoices/GetRoomPrice?roomId=" + roomId)
+                .then(res => res.json())
+                .then(price => {
+                    document.getElementById("amount_room").value = price;
+                    tinhTien();
+                });
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        if (!document.getElementById("amount_service").value) {
+            document.getElementById("amount_service").value = 30000;
+        }
+
+        tinhTien();
+
+        document.querySelectorAll("input").forEach(x => {
+            x.addEventListener("input", tinhTien);
+        });
+    });
+</script>

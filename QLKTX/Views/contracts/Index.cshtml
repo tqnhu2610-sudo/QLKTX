@@ -1,0 +1,41 @@
+﻿@model IEnumerable<QLKTX.Models.contracts>
+
+<h2>Danh sách hợp đồng</h2>
+
+<p>
+    <a href="/contracts/Create" class="btn btn-primary">Thêm</a>
+</p>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã hợp đồng</th>
+        <th>Mã số sinh viên</th>
+        <th>Số phòng</th>
+        <th>Ngày bắt đầu</th>
+        <th>Ngày kết thúc</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.id</td>
+            <td>@item.students.student_code</td>
+            <td>@item.rooms.room_number</td>
+            <td>@item.start_date.Value.ToString("dd/MM/yyyy")</td>
+            <td>@item.end_date.Value.ToString("dd/MM/yyyy")</td>
+            <td>@item.status</td>
+
+            <td>
+                <a href="/contracts/Edit/@item.id">Sửa</a> |
+                <a href="/contracts/Details/@item.id">Chi tiết</a> |
+                <a href="/contracts/Delete/@item.id">Xóa</a>
+            </td>
+
+        </tr>
+    }
+   
+</table>

@@ -1,0 +1,48 @@
+﻿@model QLKTX.Models.contracts
+
+<h2>Tạo hợp đồng</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Mã sinh viên</label>
+        @Html.DropDownList("student_id", null, "-- Chọn sinh viên --", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Mã phòng</label>
+        @Html.DropDownList("room_id", null, "-- Chọn phòng --", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Ngày bắt đầu</label>
+        @Html.TextBoxFor(m => m.start_date, new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        <label>Ngày kết thúc</label>
+        @Html.TextBoxFor(m => m.end_date, new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        <label>Trạng thái</label>
+        @Html.DropDownListFor(m => m.status, new List<SelectListItem>
+        {
+            new SelectListItem { Text = "Đang hiệu lực", Value = "Active" },
+            new SelectListItem { Text = "Hết hạn", Value = "Expired" },
+            new SelectListItem { Text = "Chờ xử lý", Value = "Pending" }
+        }, "-- Chọn trạng thái --", new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Tạo mới
+    </button>
+
+    <a href="/contracts" class="btn btn-secondary">
+        Quay lại
+    </a>
+}

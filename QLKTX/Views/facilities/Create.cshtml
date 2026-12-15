@@ -1,0 +1,38 @@
+﻿@model QLKTX.Models.facilities
+
+<h2>Thêm vật dụng</h2>
+
+@using (Html.BeginForm())
+{
+
+    <div class="form-group">
+        <label>Mã phòng</label>
+        @Html.TextBoxFor(m => m.room_id, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Tên vật dụng</label>
+        @Html.TextBoxFor(m => m.item_name, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Số lượng</label>
+        @Html.TextBoxFor(m => m.quantity, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Tình trạng</label>
+        @Html.TextBoxFor(m => m.condition_status, new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Tạo mới
+    </button>
+
+    <a href="/facilities" class="btn btn-secondary">
+        Quay lại
+    </a>
+
+}

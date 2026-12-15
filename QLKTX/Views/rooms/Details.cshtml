@@ -1,0 +1,104 @@
+﻿@model QLKTX.Models.rooms
+
+<h2>Chi tiết phòng</h2>
+
+@{
+    // Lấy dữ liệu từ ViewBag
+    var students = ViewBag.students as List<QLKTX.Models.students>;
+    int current = ViewBag.currentOccupancy ?? 0;
+
+    // Xác định sức chứa theo loại phòng
+    int maxCapacity = 0;
+
+    if (Model.room_type_id == 1)
+    {
+        maxCapacity = 4;
+    }
+    else if (Model.room_type_id == 2)
+    {
+        maxCapacity = 6;
+    }
+}
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã phòng</th>
+        <td>@Model.id</td>
+    </tr>
+
+    <tr>
+        <th>Số phòng</th>
+        <td>@Model.room_number</td>
+    </tr>
+
+    <tr>
+        <th>Mã tòa nhà</th>
+        <td>@Model.building_id</td>
+    </tr>
+
+    <tr>
+        <th>Loại phòng</th>
+        <td>
+            @(Model.room_type_id == 1 ? "Phòng 4 người" : "Phòng 6 người")
+        </td>
+    </tr>
+
+    <tr>
+        <th>Số người hiện tại</th>
+        <td>@current / @maxCapacity</td>
+    </tr>
+
+    <tr>
+        <th>Trạng thái</th>
+        <td>
+            @if (current < maxCapacity)
+            {
+                <span class="text-success">
+                    Còn trống (@(maxCapacity - current) chỗ)
+                </span>
+            }
+            else
+            {
+                <span class="text-danger">Đã đầy</span>
+            }
+        </td>
+    </tr>
+
+</table>
+
+<h3>Sinh viên trong phòng</h3>
+
+@if (students != null && students.Any())
+{
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Mã SV</th>
+            <th>Họ tên</th>
+            <th>Giới tính</th>
+            <th>Email</th>
+            <th>SĐT</th>
+        </tr>
+
+        @foreach (var sv in students)
+        {
+            <tr>
+                <td>@sv.id</td>
+                <td>@sv.full_name</td>
+                <td>@sv.gender</td>
+                <td>@sv.email</td>
+                <td>@sv.phone</td>
+            </tr>
+        }
+
+    </table>
+}
+else
+{
+    <p>Phòng chưa có sinh viên</p>
+}
+
+<a href="/rooms" class="btn btn-primary">
+    Quay lại
+</a>

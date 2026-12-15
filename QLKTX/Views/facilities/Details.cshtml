@@ -1,0 +1,36 @@
+﻿@model QLKTX.Models.facilities
+
+<h2>Chi tiết vật dụng</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã vật dụng</th>
+        <td>@Model.id</td>
+    </tr>
+
+    <tr>
+        <th>Mã phòng</th>
+        <td>@Model.room_id</td>
+    </tr>
+
+    <tr>
+        <th>Tên vật dụng</th>
+        <td>@Model.item_name</td>
+    </tr>
+
+    <tr>
+        <th>Số lượng</th>
+        <td>@Model.quantity</td>
+    </tr>
+
+    <tr>
+        <th>Tình trạng</th>
+        <td>@Model.condition_status</td>
+    </tr>
+
+</table>
+
+<a href="/facilities" class="btn btn-primary">
+    Quay lại
+</a>

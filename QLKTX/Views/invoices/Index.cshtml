@@ -1,0 +1,98 @@
+﻿@model IEnumerable<QLKTX.Models.invoices>
+
+<h2 class="mb-3">Danh sách hóa đơn</h2>
+
+@if (Session["role"]?.ToString() != "student")
+{
+    <a href="/invoices/Create" class="btn btn-success">+ Tạo hóa đơn</a>
+}
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Phòng</th>
+            <th>Tiêu đề</th>
+            <th>Tiền phòng</th>
+            <th>Tiền điện</th>
+            <th>Tiền nước</th>
+            <th>Dịch vụ</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Hạn</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var service = 30000;
+            var total = (item.amount_room ?? 0)
+                      + (item.electric_cost ?? 0)
+                      + (item.water_cost ?? 0)
+                      + service;
+
+            <tr>
+                <td>@item.id</td>
+
+                <td>
+                    @(item.rooms != null ? item.rooms.room_number : "")
+                </td>
+
+                <td>@item.title</td>
+
+                <td>@String.Format("{0:N0}", item.amount_room) đ</td>
+
+                <td>@String.Format("{0:N0}", item.electric_cost) đ</td>
+
+                <td>@String.Format("{0:N0}", item.water_cost) đ</td>
+
+                <!-- FIX -->
+                <td>@String.Format("{0:N0}", service) đ</td>
+
+                <!-- FIX -->
+                <td>
+                    <strong>@String.Format("{0:N0}", total) đ</strong>
+                </td>
+
+                <td>
+                    @if (item.status == "Paid")
+                    {
+                        <span class="badge bg-success">Đã thanh toán</span>
+                    }
+                    else if (item.status == "Unpaid")
+                    {
+                        <span class="badge bg-warning text-dark">Chưa thanh toán</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Quá hạn</span>
+                    }
+                </td>
+
+                <td>
+                    @(item.due_date.HasValue
+                ? item.due_date.Value.ToString("dd/MM/yyyy")
+                : "")
+                </td>
+
+                <td>
+                    @if (Session["role"]?.ToString() != "student")
+                    {
+                        <a href="/invoices/Edit/@item.id" class="btn btn-sm btn-warning">Sửa</a>
+                    }
+                    <a href="/invoices/Details/@item.id" class="btn btn-sm btn-info">Chi tiết</a>
+                    @if (Session["role"]?.ToString() != "student")
+                    {
+                        <a href="/invoices/Delete/@item.id"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Bạn có chắc muốn xóa không?');">
+                            Xóa
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

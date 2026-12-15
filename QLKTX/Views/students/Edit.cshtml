@@ -1,0 +1,61 @@
+﻿@model QLKTX.Models.students
+
+<h2>Sửa sinh viên</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.id)
+    @Html.HiddenFor(m => m.user_id)
+
+    <div class="form-group">
+        <label>Mã sinh viên</label>
+        @Html.TextBoxFor(m => m.student_code, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Họ tên</label>
+        @Html.TextBoxFor(m => m.full_name, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Ngày sinh</label>
+        @Html.TextBoxFor(m => m.dob, new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        <label>Giới tính</label>
+        @Html.TextBoxFor(m => m.gender, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Số điện thoại</label>
+        @Html.TextBoxFor(m => m.phone, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.email, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Lớp</label>
+        @Html.TextBoxFor(m => m.class_name, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Quê quán</label>
+        @Html.TextBoxFor(m => m.hometown, new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-warning">
+        Cập nhật
+    </button>
+
+    <a href="/students" class="btn btn-secondary">
+        Quay lại
+    </a>
+
+}

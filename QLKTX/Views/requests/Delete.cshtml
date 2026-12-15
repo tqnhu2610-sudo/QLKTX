@@ -1,0 +1,20 @@
+﻿@model QLKTX.Models.requests
+
+<h2>Xóa yêu cầu</h2>
+
+<h4>Bạn có chắc muốn xóa không?</h4>
+
+<div>
+    <p><b>Tiêu đề:</b> @Model.title</p>
+    <p><b>Nội dung:</b> @Model.description</p>
+</div>
+
+@using (Html.BeginForm("Delete", "requests", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.id)
+
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a href="/requests" class="btn btn-secondary">Hủy</a>
+}

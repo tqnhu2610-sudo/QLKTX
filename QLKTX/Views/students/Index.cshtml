@@ -1,0 +1,47 @@
+﻿@model IEnumerable<QLKTX.Models.students>
+
+<h2>Danh sách sinh viên</h2>
+
+<p>
+    <a href="/students/Create" class="btn btn-primary">Thêm sinh viên</a>
+</p>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>ID</th>
+        <th>Mã sinh viên</th>
+        <th>Họ tên</th>
+        <th>Ngày sinh</th>
+        <th>Giới tính</th>
+        <th>Số điện thoại</th>
+        <th>Email</th>
+        <th>Lớp</th>
+        <th>Quê quán</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.id</td>
+            <td>@item.student_code</td>
+            <td>@item.full_name</td>
+            <td>@item.dob.ToString("dd/MM/yyyy")</td>
+            <td>@item.gender</td>
+            <td>@item.phone</td>
+            <td>@item.email</td>
+            <td>@item.class_name</td>
+            <td>@item.hometown</td>
+
+            <td>
+                <a href="/students/Edit/@item.id">Sửa</a> |
+                <a href="/students/Details/@item.id">Chi tiết</a> |
+                <a href="/students/Delete/@item.id">Xóa</a>
+            </td>
+
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,39 @@
+﻿@model IEnumerable<QLKTX.Models.facilities>
+
+<h2>Danh sách cơ sở vật chất</h2>
+
+<p>
+    <a href="/facilities/Create" class="btn btn-primary">Thêm vật dụng</a>
+</p>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã vật dụng</th>
+        <th>Mã phòng</th>
+        <th>Tên vật dụng</th>
+        <th>Số lượng</th>
+        <th>Tình trạng</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.id</td>
+            <td>@item.room_id</td>
+            <td>@item.item_name</td>
+            <td>@item.quantity</td>
+            <td>@item.condition_status</td>
+
+            <td>
+                <a href="/facilities/Edit/@item.id">Sửa</a> |
+                <a href="/facilities/Details/@item.id">Chi tiết</a> |
+                <a href="/facilities/Delete/@item.id">Xóa</a>
+            </td>
+
+        </tr>
+    }
+
+</table>

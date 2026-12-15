@@ -1,0 +1,22 @@
+﻿@model QLKTX.Models.room_types
+
+<h2>Thêm loại phòng</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <label>Tên loại phòng</label>
+    @Html.TextBoxFor(m => m.type_name, new { @class = "form-control" })
+
+    <label>Giá</label>
+    @Html.TextBoxFor(m => m.price, new { @class = "form-control" })
+
+    <label>Sức chứa tối đa</label>
+    @Html.TextBoxFor(m => m.max_capacity, new { @class = "form-control" })
+
+    <br />
+
+    <button class="btn btn-success">Tạo mới</button>
+    <a href="/room_types" class="btn btn-secondary">Quay lại</a>
+
+}

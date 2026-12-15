@@ -1,0 +1,39 @@
+﻿@model QLKTX.Models.rooms
+
+<h2>Thêm phòng</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Số phòng</label>
+        @Html.TextBoxFor(m => m.room_number, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Mã tòa nhà</label>
+        @Html.TextBoxFor(m => m.building_id, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Loại phòng</label>
+        @Html.TextBoxFor(m => m.room_type_id, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Trạng thái</label>
+        @Html.TextBoxFor(m => m.status, new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Thêm
+    </button>
+
+    <a href="/rooms" class="btn btn-secondary">
+        Quay lại
+    </a>
+
+}

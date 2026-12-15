@@ -1,0 +1,24 @@
+﻿@model QLKTX.Models.room_types
+
+<h2>Chi tiết loại phòng</h2>
+
+<table class="table">
+
+    <tr>
+        <th>Tên loại phòng</th>
+        <td>@Model.type_name</td>
+    </tr>
+
+    <tr>
+        <th>Giá</th>
+        <td>@Model.price</td>
+    </tr>
+
+    <tr>
+        <th>Sức chứa tối đa</th>
+        <td>@Model.max_capacity</td>
+    </tr>
+
+</table>
+
+<a href="/room_types" class="btn btn-primary">Quay lại</a>

@@ -1,0 +1,42 @@
+﻿@model QLKTX.Models.rooms
+
+<h2>Xóa phòng</h2>
+
+<h4>Bạn có chắc chắn muốn xóa phòng này?</h4>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Số phòng</th>
+        <td>@Model.room_number</td>
+    </tr>
+
+    <tr>
+        <th>Trạng thái</th>
+        <td>
+            @if (Model.status == "Available")
+            {
+                <span class="text-success">Còn trống</span>
+            }
+            else
+            {
+                <span class="text-danger">Đã đầy</span>
+            }
+        </td>
+    </tr>
+
+</table>
+
+@using (Html.BeginForm("Delete", "Rooms", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.id)
+
+    <button type="submit" class="btn btn-danger">
+        Xóa
+    </button>
+
+    <a href="/rooms" class="btn btn-secondary">
+        Hủy
+    </a>
+}

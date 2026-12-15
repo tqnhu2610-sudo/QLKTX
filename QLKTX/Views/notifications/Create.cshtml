@@ -1,0 +1,31 @@
+﻿@model QLKTX.Models.notifications
+
+<h2>Tạo thông báo</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Tiêu đề</label>
+        @Html.TextBoxFor(m => m.title, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Nội dung</label>
+        @Html.TextAreaFor(m => m.content, new { @class = "form-control", rows = 5 })
+    </div>
+
+    <div class="form-group">
+        <label>Loại thông báo</label>
+        @Html.DropDownListFor(m => m.type, new SelectList(new[]
+        {
+            "Thông báo chung",
+            "Khẩn",
+            "Sự kiện"
+        }), "-- Chọn loại --", new { @class = "form-control" })
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Đăng thông báo</button>
+}

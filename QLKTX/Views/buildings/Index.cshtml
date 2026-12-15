@@ -1,0 +1,35 @@
+﻿@model IEnumerable<QLKTX.Models.buildings>
+
+<h2>Danh sách tòa nhà</h2>
+
+<p>
+    <a href="/buildings/Create" class="btn btn-primary">Thêm tòa nhà</a>
+</p>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã tòa nhà</th>
+        <th>Tên tòa nhà</th>
+        <th>Địa chỉ</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.id</td>
+            <td>@item.name</td>
+            <td>@item.address</td>
+
+            <td>
+                <a href="/buildings/Edit/@item.id">Sửa</a> |
+                <a href="/buildings/Details/@item.id">Chi tiết</a> |
+                <a href="/buildings/Delete/@item.id">Xóa</a>
+            </td>
+
+        </tr>
+    }
+
+</table>

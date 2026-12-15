@@ -1,0 +1,35 @@
+﻿@model QLKTX.Models.students
+
+<h2>Xóa sinh viên</h2>
+
+<h4>Bạn có chắc chắn muốn xóa sinh viên này không?</h4>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã sinh viên</th>
+        <td>@Model.student_code</td>
+    </tr>
+
+    <tr>
+        <th>Họ tên</th>
+        <td>@Model.full_name</td>
+    </tr>
+
+</table>
+
+@using (Html.BeginForm("Delete", "Students", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.id)
+
+    <button type="submit" class="btn btn-danger">
+        Xóa
+    </button>
+
+    <a href="/students" class="btn btn-secondary">
+        Hủy
+    </a>
+
+}

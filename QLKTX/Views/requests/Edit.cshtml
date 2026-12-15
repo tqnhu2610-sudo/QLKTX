@@ -1,0 +1,52 @@
+﻿@model QLKTX.Models.requests
+
+@{
+    ViewBag.Title = "Sửa yêu cầu";
+    var role = Session["role"]?.ToString();
+    bool isStudent = role == "Student";
+}
+
+<h2>Sửa yêu cầu</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.id)
+
+    <!-- TIÊU ĐỀ -->
+    <div class="form-group mb-3">
+        <label>Tiêu đề</label>
+        @Html.TextBoxFor(m => m.title, new { @class = "form-control" })
+    </div>
+
+    <!-- NỘI DUNG -->
+    <div class="form-group mb-3">
+        <label>Nội dung</label>
+        @Html.TextAreaFor(m => m.description, new { @class = "form-control", rows = 4 })
+    </div>
+
+    <!-- TRẠNG THÁI -->
+    <div class="form-group mb-3">
+        <label>Trạng thái</label>
+
+        @if (role == "admin" || role == "staff")
+        {
+            @Html.DropDownListFor(m => m.status,
+                new List<SelectListItem>
+                {
+                    new SelectListItem { Value = "Pending", Text = "Chờ xử lý" },
+                    new SelectListItem { Value = "Processing", Text = "Đang xử lý" },
+                    new SelectListItem { Value = "Resolved", Text = "Đã xử lý" }
+                },
+                new { @class = "form-control" })
+        }
+        else
+        {
+            <input type="hidden" name="status" value="@Model.status" />
+            <span class="badge bg-warning text-dark">@Model.status</span>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-warning">Cập nhật</button>
+    <a href="/requests" class="btn btn-secondary">Quay lại</a>
+}

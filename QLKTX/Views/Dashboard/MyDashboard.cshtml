@@ -1,0 +1,154 @@
+﻿@{
+    ViewBag.Title = "Trang cá nhân sinh viên";
+    var student = ViewBag.Student;
+    var contract = ViewBag.Contract;
+    var invoices = ViewBag.Invoices as List<QLKTX.Models.invoices>;
+}
+
+<h2 class="mb-4">Trang cá nhân sinh viên</h2>
+
+@{
+    if (ViewBag.Student == null)
+    {
+        <h3 style="color:red">❌ ViewBag.Student = NULL</h3>
+    }
+}
+
+<h4>Thông báo</h4>
+
+<ul>
+    @foreach (var n in ViewBag.Notifications)
+    {
+        <li>
+            <b>@n.title</b> - @n.created_at
+        </li>
+    }
+</ul>
+
+<!-- ===== THÔNG TIN SINH VIÊN ===== -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        Thông tin cá nhân
+    </div>
+    <div class="card-body">
+        @if (student != null)
+        {
+            <p><b>Họ tên:</b> @student.full_name</p>
+            <p><b>Ngày sinh:</b> @student.dob.ToString("dd/MM/yyyy")</p>
+            <p><b>MSSV:</b> @student.student_code</p>
+            <p><b>Email:</b> @student.email</p>
+            <p><b>SĐT:</b> @student.phone</p>
+            <p><b>Lớp:</b> @student.class_name</p>
+            <p><b>Quê quán:</b> @student.hometown</p>
+        }
+        else
+        {
+            <p class="text-danger">Không tìm thấy thông tin sinh viên</p>
+        }
+    </div>
+</div>
+
+<!-- ===== THÔNG TIN PHÒNG ===== -->
+<div class="card mb-4">
+    <div class="card-header bg-success text-white">
+        Thông tin phòng
+    </div>
+    <div class="card-body">
+        @if (contract != null)
+        {
+            <p><b>Phòng:</b> @contract.rooms.room_number</p>
+            <p><b>Ngày bắt đầu:</b> @contract.start_date.ToString("dd/MM/yyyy")</p>
+            <p>
+                <b>Ngày kết thúc:</b>
+                @(contract.end_date != null ? contract.end_date.ToString("dd/MM/yyyy") : "Chưa có")
+            </p>
+            <p><b>Trạng thái:</b> @contract.status</p>
+        }
+        else
+        {
+            <p class="text-warning">Bạn chưa được xếp phòng</p>
+        }
+    </div>
+</div>
+
+<!-- ===== HÓA ĐƠN ===== -->
+<div class="card mb-4">
+    <div class="card-header bg-warning text-dark">
+        Hóa đơn
+    </div>
+    <div class="card-body">
+        @if (invoices != null && invoices.Count > 0)
+        {
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Tiêu đề</th>
+                        <th>Tiền phòng</th>
+                        <th>Tiền điện</th>
+                        <th>Tiền nước</th>
+                        <th>Tiền dịch vụ</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Hạn thanh toán</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in invoices)
+                    {
+                        var service = 30000;
+                        var total = (item.amount_room ?? 0)
+                                  + (item.electric_cost ?? 0)
+                                  + (item.water_cost ?? 0)
+                                  + service;
+
+                        <tr>
+                            <td>@item.title</td>
+
+                            <td>@String.Format("{0:N0} đ", item.amount_room)</td>
+
+                            <td>@String.Format("{0:N0} đ", item.electric_cost)</td>
+
+                            <td>@String.Format("{0:N0} đ", item.water_cost)</td>
+
+                            <!-- FIX -->
+                            <td>@String.Format("{0:N0} đ", service)</td>
+
+                            <!-- FIX -->
+                            <td><b>@String.Format("{0:N0} đ", total)</b></td>
+
+                            <td>
+                                @if (item.status == "Paid")
+                                {
+                                    <span class="badge bg-success">Đã thanh toán</span>
+                                }
+                                else if (item.status == "Unpaid")
+                                {
+                                    <span class="badge bg-danger">Chưa thanh toán</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@item.status</span>
+                                }
+                            </td>
+
+                            <td>
+                                @(item.due_date != null ? item.due_date.Value.ToString("dd/MM/yyyy") : "")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-info">Chưa có hóa đơn</p>
+        }
+    </div>
+</div>
+
+<!-- ===== NÚT GỬI YÊU CẦU ===== -->
+<div class="text-end">
+    <a href="/requests/Create" class="btn btn-primary">
+        Gửi yêu cầu hỗ trợ
+    </a>
+</div>

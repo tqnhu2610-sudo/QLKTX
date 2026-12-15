@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="26e9961ed49640b6a1ab544946359cc1" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="QLKTXModel.buildings" Width="1.5" PointX="0.75" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.contracts" Width="1.5" PointX="5.25" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.facilities" Width="1.5" PointX="5.25" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.invoices" Width="1.5" PointX="7.5" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.notifications" Width="1.5" PointX="7.75" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.requests" Width="1.5" PointX="5.25" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.room_types" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.rooms" Width="1.5" PointX="3" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.students" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.usage_readings" Width="1.5" PointX="5.25" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLKTXModel.users" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <AssociationConnector Association="QLKTXModel.fk_room_building" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_contract_room" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_contract_student" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_facility_room" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_invoice_room" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_invoice_usage" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_request_student" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_room_type" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_usage_room" ManuallyRouted="false" />
+        <AssociationConnector Association="QLKTXModel.fk_student_user" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

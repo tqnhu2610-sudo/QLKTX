@@ -1,0 +1,42 @@
+﻿@model IEnumerable<QLKTX.Models.notifications>
+
+<h2>Thông báo</h2>
+
+@{
+    var role = Session["role"]?.ToString().ToLower();
+}
+
+@if (role == "admin" || role == "staff")
+{
+    <a href="/notifications/Create" class="btn btn-primary">Tạo thông báo</a>
+}
+
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>Tiêu đề</th>
+        <th>Ngày tạo</th>
+        <th>Loại</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @item.title
+
+                @if (item.created_at >= DateTime.Now.AddDays(-1))
+                {
+                    <span class="badge bg-danger">New</span>
+                }
+            </td>
+
+            <td>@item.created_at</td>
+            <td>@item.type</td>
+
+            <td>
+                <a href="/notifications/Details/@item.id">Xem</a>
+            </td>
+        </tr>
+    }
+</table>

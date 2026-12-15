@@ -1,0 +1,140 @@
+﻿@model QLKTX.Models.invoices
+
+@{
+    var role = Session["role"]?.ToString();
+}
+
+<h2 class="mb-4">Chi tiết hóa đơn</h2>
+
+<div class="card shadow">
+    <div class="card-header bg-dark text-white">
+        <h4>@(Model.title ?? "Hóa đơn")</h4>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Mã hóa đơn</th>
+                <td>@Model.id</td>
+            </tr>
+
+            <tr>
+                <th>Phòng</th>
+                <td>
+                    @(Model.rooms != null ? Model.rooms.room_number : "N/A")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Tiền phòng</th>
+                <td class="text-end">
+                    @String.Format("{0:N0}", Model.amount_room) đ
+                </td>
+            </tr>
+
+            <tr>
+                <th>Tiền điện</th>
+                <td class="text-end text-primary">
+                    @String.Format("{0:N0}", Model.electric_cost) đ
+                </td>
+            </tr>
+
+            <tr>
+                <th>Tiền nước</th>
+                <td class="text-end text-info">
+                    @String.Format("{0:N0}", Model.water_cost) đ
+                </td>
+            </tr>
+
+            <tr>
+                <th>Chỉ số điện</th>
+                <td>
+                    @(Model.usage_readings != null
+                        ? Model.usage_readings.electric_old + " → " + Model.usage_readings.electric_new
+                        : "--")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Chỉ số nước</th>
+                <td>
+                    @(Model.usage_readings != null
+                        ? Model.usage_readings.water_old + " → " + Model.usage_readings.water_new
+                        : "--")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Tiền dịch vụ</th>
+                <td class="text-end">
+                    @String.Format("{0:N0}", Model.amount_service) đ
+                </td>
+            </tr>
+
+            @{
+                var status = Model.status ?? "Unpaid";
+
+                if (status == "Unpaid"
+                    && Model.due_date.HasValue
+                    && Model.due_date < DateTime.Now)
+                {
+                    status = "Overdue";
+                }
+            }
+
+            <tr class="@(status == "Overdue" ? "table-danger" : "")">
+                <th><strong>Tổng tiền</strong></th>
+                <td class="text-end text-danger">
+                    <strong>
+                        @String.Format("{0:N0}", Model.total_amount) đ
+                    </strong>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Trạng thái</th>
+                <td>
+                    @if (status == "Paid")
+                    {
+                        <span class="badge bg-success">Đã thanh toán</span>
+                    }
+                    else if (status == "Unpaid")
+                    {
+                        <span class="badge bg-warning text-dark">Chưa thanh toán</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Quá hạn</span>
+                    }
+                </td>
+            </tr>
+
+            <tr>
+                <th>Hạn thanh toán</th>
+                <td>
+                    @(Model.due_date?.ToString("dd/MM/yyyy") ?? "--")
+                </td>
+            </tr>
+
+            <tr>
+                <th>Ngày tạo</th>
+                <td>
+                    @(Model.created_at?.ToString("dd/MM/yyyy HH:mm") ?? "--")
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="card-footer text-end">
+        <a href="/invoices" class="btn btn-secondary">Quay lại</a>
+
+        @if (role != "student")
+        {
+            <a href="/invoices/Edit/@Model.id" class="btn btn-warning">Sửa</a>
+        }
+    </div>
+</div>

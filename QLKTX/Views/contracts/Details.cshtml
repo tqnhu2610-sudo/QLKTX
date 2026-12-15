@@ -1,0 +1,41 @@
+﻿@model QLKTX.Models.contracts
+
+<h2>Chi tiết hợp đồng</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã hợp đồng</th>
+        <td>@Model.id</td>
+    </tr>
+
+    <tr>
+        <th>Mã sinh viên</th>
+        <td>@Model.students.student_code</td>
+    </tr>
+
+    <tr>
+        <th>Mã phòng</th>
+        <td>@Model.rooms.room_number</td>
+    </tr>
+
+    <tr>
+        <th>Ngày bắt đầu</th>
+        <td>@Model.start_date</td>
+    </tr>
+
+    <tr>
+        <th>Ngày kết thúc</th>
+        <td>@Model.end_date</td>
+    </tr>
+
+    <tr>
+        <th>Trạng thái</th>
+        <td>@Model.status</td>
+    </tr>
+
+</table>
+
+<a href="/contracts" class="btn btn-primary">
+    Quay lại
+</a>

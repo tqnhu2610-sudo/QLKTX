@@ -1,0 +1,51 @@
+﻿@model QLKTX.Models.students
+
+<h2>Chi tiết sinh viên</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Mã sinh viên</th>
+        <td>@Model.student_code</td>
+    </tr>
+
+    <tr>
+        <th>Họ tên</th>
+        <td>@Model.full_name</td>
+    </tr>
+
+    <tr>
+        <th>Ngày sinh</th>
+        <td>@Model.dob</td>
+    </tr>
+
+    <tr>
+        <th>Giới tính</th>
+        <td>@Model.gender</td>
+    </tr>
+
+    <tr>
+        <th>Số điện thoại</th>
+        <td>@Model.phone</td>
+    </tr>
+
+    <tr>
+        <th>Email</th>
+        <td>@Model.email</td>
+    </tr>
+
+    <tr>
+        <th>Lớp</th>
+        <td>@Model.class_name</td>
+    </tr>
+
+    <tr>
+        <th>Quê quán</th>
+        <td>@Model.hometown</td>
+    </tr>
+
+</table>
+
+<a href="/students" class="btn btn-primary">
+    Quay lại
+</a>

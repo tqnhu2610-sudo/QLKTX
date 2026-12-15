@@ -1,0 +1,30 @@
+﻿@model QLKTX.Models.buildings
+
+<h2>Sửa tòa nhà</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.id)
+
+    <div class="form-group">
+        <label>Tên tòa nhà</label>
+        @Html.TextBoxFor(m => m.name, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Địa chỉ</label>
+        @Html.TextBoxFor(m => m.address, new { @class = "form-control" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-warning">
+        Cập nhật
+    </button>
+
+    <a href="/buildings" class="btn btn-secondary">
+        Quay lại
+    </a>
+
+}

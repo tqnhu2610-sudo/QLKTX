@@ -1,0 +1,34 @@
+﻿@model QLKTX.Models.buildings
+
+<h2>Xóa tòa nhà</h2>
+
+<h4>Bạn có chắc chắn muốn xóa tòa nhà này không?</h4>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Tên tòa nhà</th>
+        <td>@Model.name</td>
+    </tr>
+
+    <tr>
+        <th>Địa chỉ</th>
+        <td>@Model.address</td>
+    </tr>
+
+</table>
+
+@using (Html.BeginForm("Delete", "Buildings", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.id)
+
+    <button type="submit" class="btn btn-danger">
+        Xóa
+    </button>
+
+    <a href="/buildings" class="btn btn-secondary">
+        Hủy
+    </a>
+
+}
